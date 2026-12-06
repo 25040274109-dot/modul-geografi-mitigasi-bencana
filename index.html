@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitigasi Bencana Alam di Indonesia | Bahan Ajar Digital Geografi Kelas XI</title>
+  <meta name="description" content="Website Bahan Ajar Digital Interaktif Geografi SMA/MA Kelas XI Fase F Kurikulum Merdeka: Mitigasi Bencana Alam di Indonesia (UNESA 2026)." />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="site-header" role="banner">
+      <div class="header-inner">
+        <div class="header-left">
+          <button
+            id="menuToggleBtn"
+            class="icon-btn mobile-only"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mainNavDrawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <a href="#/beranda" class="brand-link" data-route="beranda">
+            <span class="brand-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#F59E0B" opacity="0.2" />
+                <path d="M12 3L4 19h16L12 3z" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round" fill="none" />
+                <path d="M9.5 14.5L12 10l2.5 4.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" cy="17" r="1" fill="#F59E0B" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong class="brand-title">Mitigasi Bencana Alam</strong>
+              <span class="brand-sub">Geografi Kelas XI • Fase F</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="header-quick-nav" aria-label="Navigasi cepat">
+          <a href="#/beranda" class="quick-link" data-nav="beranda">Beranda</a>
+          <a href="#/materi" class="quick-link" data-nav="materi">Materi</a>
+          <a href="#/aktivitas" class="quick-link" data-nav="aktivitas">Aktivitas</a>
+          <a href="#/sumber-digital" class="quick-link" data-nav="sumber-digital">Sumber Digital</a>
+          <a href="#/evaluasi" class="quick-link" data-nav="evaluasi">Evaluasi</a>
+          <button
+            id="allMenuBtn"
+            class="btn-outline-light"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mainNavDrawer"
+          >
+            <span>Semua Menu</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </nav>
+
+        <div class="header-right">
+          <a href="#/materi" class="progress-pill" title="Progres belajar materi">
+            <span class="progress-pill-dot" aria-hidden="true"></span>
+            <span id="headerProgressText">0/20 Materi</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Backdrop for Drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Main Navigation Drawer (13 Menus) -->
+    <aside id="mainNavDrawer" class="nav-drawer" aria-label="Menu Utama Modul" hidden>
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-kicker">Navigasi Modul (13 Halaman)</p>
+          <h2 class="drawer-title">Mitigasi Bencana Alam di Indonesia</h2>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn-dark" type="button" aria-label="Tutup menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="drawerNavList" class="drawer-nav-list"></div>
+      <div class="drawer-footer">
+        <div class="drawer-progress-box">
+          <div class="drawer-progress-top">
+            <span>Progres Belajar</span>
+            <strong id="drawerProgressPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="drawerProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Desktop Sub-nav Strip (All 13 items accessible cleanly) -->
+    <nav class="subnav-strip" aria-label="Daftar Halaman Lengkap">
+      <div id="subnavInner" class="subnav-inner"></div>
+    </nav>
+
+    <!-- Dynamic Page Content -->
+    <main id="mainContent" class="main-content" tabindex="-1"></main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col footer-about">
+            <div class="footer-brand">
+              <span class="badge-amber">Kurikulum Merdeka • 2026</span>
+              <h3>Mitigasi Bencana Alam di Indonesia</h3>
+              <p>Mengenal Risiko, Memahami Mitigasi, Membangun Kesiapsiagaan</p>
+            </div>
+            <p class="footer-desc">
+              Bahan Ajar Digital Interaktif Mata Pelajaran Geografi SMA/MA Kelas XI (Fase F).
+              Disusun untuk mata kuliah Pengembangan Bahan Ajar (PBA), Program Studi Pendidikan Geografi,
+              Universitas Negeri Surabaya. Dosen pengampu: <strong>Dr. Sri Murtini, M.Si.</strong>
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigasi Pembelajaran</h4>
+            <ul class="footer-links">
+              <li><a href="#/beranda">Beranda</a></li>
+              <li><a href="#/petunjuk">Petunjuk Penggunaan</a></li>
+              <li><a href="#/tujuan">Tujuan Pembelajaran</a></li>
+              <li><a href="#/peta-konsep">Peta Konsep</a></li>
+              <li><a href="#/materi">Materi Pembelajaran (4 Unit)</a></li>
+              <li><a href="#/aktivitas">Aktivitas Pembelajaran</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Asesmen &amp; Referensi</h4>
+            <ul class="footer-links">
+              <li><a href="#/sumber-digital">Sumber Belajar Digital</a></li>
+              <li><a href="#/rangkuman">Rangkuman</a></li>
+              <li><a href="#/tugas">Tugas Terstruktur</a></li>
+              <li><a href="#/evaluasi">Evaluasi (Tes Sumatif)</a></li>
+              <li><a href="#/glosarium">Glosarium</a></li>
+              <li><a href="#/daftar-pustaka">Daftar Pustaka</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Tim Penyusun (Pendidikan Geografi UNESA)</h4>
+            <ul id="footerTeamList" class="footer-team-list"></ul>
+            <a href="#/tentang" class="footer-more-link">Lihat detail identitas modul &rarr;</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Tim Penyusun Modul Geografi • Pendidikan Geografi, Universitas Negeri Surabaya.</p>
+          <p class="footer-note">Materi mengacu pada modul resmi &amp; sumber lembaga berwenang (UU No. 24/2007, BNPB, BMKG, PVMBG).</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <!-- Ordered Scripts (compatible with both localhost and file://) -->
+  <script defer src="js/data/moduleMeta.js"></script>
+  <script defer src="js/data/units/unit1.js"></script>
+  <script defer src="js/data/units/unit2.js"></script>
+  <script defer src="js/data/units/unit3.js"></script>
+  <script defer src="js/data/units/unit4.js"></script>
+  <script defer src="js/data/activitiesAndEval.js"></script>
+  <script defer src="js/state/storage.js"></script>
+  <script defer src="js/components/diagrams.js"></script>
+  <script defer src="js/pages/home.js"></script>
+  <script defer src="js/pages/materials.js"></script>
+  <script defer src="js/pages/activities.js"></script>
+  <script defer src="js/pages/evaluation.js"></script>
+  <script defer src="js/pages/resources.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
